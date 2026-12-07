@@ -44,12 +44,13 @@ cross-platform, rename/duplicate as needed:
 ## Notes
 
 - `idea.properties` sets `idea.system.path` and `idea.log.path` to
-  `${user.home}/.PhpStorm/system` and `${user.home}/.PhpStorm/log`, one folder
-  per product instead of the default per-version
-  `%LOCALAPPDATA%\JetBrains\PhpStorm<version>`. I don't run versions side by
-  side, so this keeps one Defender exclusion and Local History across
-  upgrades. The IDE won't auto-clean this folder, and after an upgrade
-  **File → Invalidate Caches** clears anything stale.
+  `${user.home}/.PhpStorm/system` and `${user.home}/.PhpStorm/log`: per product
+  rather than the default per-version
+  `%LOCALAPPDATA%\JetBrains\PhpStorm<version>`. I don't run versions side
+  by side, so this keeps one Defender exclusion and Local History
+  across upgrades. The IDE never auto-cleans these folders. If
+  something acts odd after an upgrade, use **File → Invalidate
+  Caches…** and leave the Local History checkbox unticked.
 - Heap is sized 4 GB min / 8 GB max (aggressive baseline for a
   multi-million-LOC monorepo on my 64 GB Windows 11 machine).
   Raise `-Xmx` only if the Memory Indicator shows post-GC usage

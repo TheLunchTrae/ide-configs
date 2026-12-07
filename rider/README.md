@@ -52,12 +52,13 @@ and harmless elsewhere.
   so only overrides need to live here — don't "restore" defaults that look
   missing.
 - `idea.properties` sets `idea.system.path` and `idea.log.path` to
-  `${user.home}/.Rider/system` and `${user.home}/.Rider/log`, one folder
-  per product instead of the default per-version
-  `%LOCALAPPDATA%\JetBrains\Rider<version>`. I don't run versions side by
-  side, so this keeps one Defender exclusion and Local History across
-  upgrades. The IDE won't auto-clean this folder, and after an upgrade
-  **File → Invalidate Caches** clears anything stale.
+  `${user.home}/.Rider/system` and `${user.home}/.Rider/log`: per product
+  rather than the default per-version
+  `%LOCALAPPDATA%\JetBrains\Rider<version>`. I don't run versions side
+  by side, so this keeps one Defender exclusion and Local History
+  across upgrades. The IDE never auto-cleans these folders. If
+  something acts odd after an upgrade, use **File → Invalidate
+  Caches…** and leave the Local History checkbox unticked.
 - Heap is sized 3 GB min / 6 GB max. The JVM heap tunes the *frontend*
   only. Rider's heavy lifting runs in the ReSharper backend
   (`Rider.Backend.exe`), a separate .NET process with its own memory
