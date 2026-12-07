@@ -10,7 +10,8 @@ Captured against **PhpStorm 2026.3** on **Windows 11 64-bit**.
   Windows-specific form.
 - **`idea.properties`** — PhpStorm runtime properties, tuned for large
   monorepos (bigger intellisense/content-load limits, dynamic classpath for
-  long Windows command lines, UI tweaks).
+  long Windows command lines, version-independent cache/log paths,
+  UI tweaks).
 
 ## Install Locations
 
@@ -42,6 +43,13 @@ cross-platform, rename/duplicate as needed:
 
 ## Notes
 
+- `idea.properties` sets `idea.system.path` and `idea.log.path` to
+  `${user.home}/.PhpStorm/system` and `${user.home}/.PhpStorm/log`, one folder
+  per product instead of the default per-version
+  `%LOCALAPPDATA%\JetBrains\PhpStorm<version>`. I don't run versions side by
+  side, so this keeps one Defender exclusion and Local History across
+  upgrades. The IDE won't auto-clean this folder, and after an upgrade
+  **File → Invalidate Caches** clears anything stale.
 - Heap is sized 4 GB min / 8 GB max (aggressive baseline for a
   multi-million-LOC monorepo on my 64 GB Windows 11 machine).
   Raise `-Xmx` only if the Memory Indicator shows post-GC usage
