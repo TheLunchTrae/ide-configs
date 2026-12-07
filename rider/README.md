@@ -11,7 +11,7 @@ Captured against **Rider 2026.3** on **Windows 11 64-bit**.
   the Windows-specific form.
 - **`idea.properties`** — Rider runtime properties, tuned for large
   monorepos (bigger intellisense/content-load limits, dynamic classpath for
-  long Windows command lines, custom index/log paths, UI tweaks).
+  long Windows command lines, UI tweaks).
 
 ## Install Locations
 
@@ -50,10 +50,6 @@ and harmless elsewhere.
 - Rider 2020.2+ **merges** this vmoptions file with the bundled defaults,
   so only overrides need to live here — don't "restore" defaults that look
   missing.
-- `idea.properties` sets `idea.system.path` and `idea.log.path` to
-  `${user.home}/.Rider/system` and `${user.home}/.Rider/log`. This moves
-  caches and logs **out of** the default JetBrains location — intentional,
-  but handy to remember when debugging "where did my indexes go?"
 - Heap is sized 3 GB min / 6 GB max. The JVM heap tunes the *frontend*
   only. Rider's heavy lifting runs in the ReSharper backend
   (`Rider.Backend.exe`), a separate .NET process with its own memory

@@ -6,11 +6,11 @@ Captured against **PhpStorm 2026.3** on **Windows 11 64-bit**.
 
 ## Files
 
-- **`phpstorm64.exe.vmoptions`** — JVM options (heap). Filename is
-  the Windows-specific form.
+- **`phpstorm64.exe.vmoptions`** — JVM options (heap). Filename is the
+  Windows-specific form.
 - **`idea.properties`** — PhpStorm runtime properties, tuned for large
   monorepos (bigger intellisense/content-load limits, dynamic classpath for
-  long Windows command lines, custom index/log paths, UI tweaks).
+  long Windows command lines, UI tweaks).
 
 ## Install Locations
 
@@ -42,10 +42,6 @@ cross-platform, rename/duplicate as needed:
 
 ## Notes
 
-- `idea.properties` sets `idea.system.path` and `idea.log.path` to
-  `${user.home}/.PhpStorm/system` and `${user.home}/.PhpStorm/log`. This
-  moves caches and logs **out of** the default JetBrains location — intentional,
-  but handy to remember when debugging "where did my indexes go?"
 - Heap is sized 4 GB min / 8 GB max (aggressive baseline for a
   multi-million-LOC monorepo on my 64 GB Windows 11 machine).
   Raise `-Xmx` only if the Memory Indicator shows post-GC usage
