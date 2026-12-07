@@ -3,12 +3,12 @@
 Backups of JetBrains Rider JVM and IDE-level configuration. Based on the
 `phpstorm/` config — same tuning, adapted for Rider paths and filenames.
 
-Captured against **Rider 2026.1** on **Windows 11 64-bit**.
+Captured against **Rider 2026.3** on **Windows 11 64-bit**.
 
 ## Files
 
-- **`rider64.exe.vmoptions`** — JVM options (frontend heap, compact object
-  headers). Filename is the Windows-specific form.
+- **`rider64.exe.vmoptions`** — JVM options (frontend heap). Filename
+  is the Windows-specific form.
 - **`idea.properties`** — Rider runtime properties, tuned for large
   monorepos (bigger intellisense/content-load limits, dynamic classpath for
   long Windows command lines, custom index/log paths, UI tweaks).
@@ -24,7 +24,7 @@ files override IDE defaults on next start.
 | macOS   | `~/Library/Application Support/JetBrains/Rider<version>/`      |
 | Linux   | `~/.config/JetBrains/Rider<version>/`                          |
 
-Replace `<version>` with the installed release, e.g. `Rider2026.1`.
+Replace `<version>` with the installed release, e.g. `Rider2026.3`.
 
 You can also open these from inside Rider via
 **Help → Edit Custom VM Options…** and **Help → Edit Custom Properties…** —
@@ -64,6 +64,3 @@ and harmless elsewhere.
   expensive inspections* before touching vmoptions. The 300 KB
   design-time analysis cap lives in your solution's `.DotSettings` as
   `AnalysisFileSizeThreshold`, not here.
-- `caches.indexerThreadsCount` is deliberately unset. The IDE already
-  indexes on (logical CPUs − 1) threads, so only set it to cap indexing
-  below that.
