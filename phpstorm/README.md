@@ -6,8 +6,8 @@ Captured against **PhpStorm 2026.3** on **Windows 11 64-bit**.
 
 ## Files
 
-- **`phpstorm64.exe.vmoptions`** — JVM options (heap). Filename
-  is the Windows-specific form.
+- **`phpstorm64.exe.vmoptions`** — JVM options (heap). Filename is
+  the Windows-specific form.
 - **`idea.properties`** — PhpStorm runtime properties, tuned for large
   monorepos (bigger intellisense/content-load limits, dynamic classpath for
   long Windows command lines, custom index/log paths, UI tweaks).
