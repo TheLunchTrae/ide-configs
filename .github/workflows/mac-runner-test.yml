@@ -1,0 +1,20 @@
+name: Mac runner test
+on:
+  push:
+    branches: [mac-runner-test]
+permissions: {}
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: [1, 2]
+    runs-on: xcode-27
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: uname -a
